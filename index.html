@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <title>StickCraft SMP — المرجع الشامل لسيرفر ماين كرافت</title>
+  <style>
+    :root {
+      --bg-main: #070a11;
+      --bg-card: #0f1522;
+      --bg-card-soft: #151e30;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-main: #f4f7fc;
+      --text-muted: #9aa8c0;
+      --accent-blue: #38bdf8;
+      --accent-orange: #fb923c;
+      --accent-green: #22c55e;
+      --accent-gold: #facc15;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(251, 146, 60, 0.14), transparent 36%),
+        radial-gradient(circle at 50% 85%, rgba(34, 197, 94, 0.07), transparent 42%),
+        var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .icon-sm {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 10, 17, 0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding: 8px 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(251, 146, 60, 0.24));
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 15px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .rainbow-title {
+      font-size: clamp(17px, 4vw, 23px);
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #fb923c, #4ade80, #38bdf8);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: colorShift 5s linear infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes colorShift {
+      0% { background-position: 0% center; }
+      100% { background-position: 250% center; }
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-discord-sm {
+      padding: 8px 12px;
+      font-size: 13px;
+      background: linear-gradient(135deg, #5865f2, #4752c4);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(88, 101, 242, 0.28);
+    }
+
+    .btn-discord {
+      padding: 13px 18px;
+      background: linear-gradient(135deg, #5865f2, #4752c4);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-green {
+      padding: 13px 18px;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #051109;
+      width: 100%;
+    }
+
+    .btn-outline {
+      padding: 11px 15px;
+      background: var(--bg-card-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      width: 100%;
+    }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 12.5px;
+      border-radius: 10px;
+    }
+
+    /* Quick Bar */
+    .quick-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 12px 0 4px;
+      scrollbar-width: none;
+    }
+
+    .quick-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .quick-chip:hover {
+      color: #fff;
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 20px 0 16px;
+    }
+
+    .hero-box {
+      background: linear-gradient(160deg, rgba(15, 21, 34, 0.96), rgba(10, 15, 24, 0.96));
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
+    }
+
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+    }
+
+    .pill-green {
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.3);
+      color: #bbf7d0;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-size: clamp(24px, 6vw, 39px);
+      line-height: 1.25;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange), var(--accent-gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+
+    .ip-panel {
+      background: var(--bg-card-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 15px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .ip-field {
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ip-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .ip-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+
+    .cta-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    /* Ad Slot */
+    .ad-slot {
+      margin: 18px 0;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      background: rgba(15, 21, 34, 0.55);
+      padding: 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Sections */
+    section {
+      padding: 18px 0;
+    }
+
+    .section-head {
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .section-head p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .grid-2,
+    .grid-3,
+    .regions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .step-list {
+      margin-top: 10px;
+      padding-right: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .step-list li span {
+      color: var(--text-muted);
+    }
+
+    .code-chip {
+      display: inline-block;
+      direction: ltr;
+      background: var(--bg-main);
+      border: 1px solid var(--border-subtle);
+      color: #7dd3fc;
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-family: monospace;
+    }
+
+    /* Gallery & Swappable Images */
+    .gallery-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .gallery-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .gallery-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-card-soft);
+      overflow: hidden;
+    }
+
+    .gallery-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .gallery-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    /* Regions */
+    .region-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .region-card.active-region {
+      border-color: var(--accent-green);
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.35);
+    }
+
+    .region-card.locked-region {
+      opacity: 0.62;
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .region-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .region-name {
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .badge-ok { background: rgba(34, 197, 94, 0.14); color: #86efac; }
+    .badge-active { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; }
+    .badge-full { background: rgba(239, 68, 68, 0.16); color: #fca5a5; }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-green));
+      transition: width 0.35s ease;
+    }
+
+    .progress-fill.full {
+      background: var(--danger);
+    }
+
+    .region-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .region-btn {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-soft);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .region-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+    /* Mods */
+    .filter-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .filter-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .filter-chip.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #fff;
+    }
+
+    .mod-tag {
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(251, 146, 60, 0.14);
+      color: #fdba74;
+      font-weight: 700;
+    }
+
+    .download-btn {
+      margin-top: 12px;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      background: rgba(34, 197, 94, 0.14);
+      color: #bbf7d0;
+      font-weight: 700;
+      font-size: 13.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Quran Player */
+    .quran-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .quran-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-soft);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quran-volume {
+      accent-color: var(--accent-green);
+      cursor: pointer;
+    }
+
+    /* Calculators */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .calc-input-group label {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .calc-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-main);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .calc-result {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-card-soft);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* FAQ */
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: none;
+      color: #fff;
+      padding: 14px 16px;
+      font-size: 14.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 16px 14px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* Staff */
+    .staff-role {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      margin-bottom: 4px;
+    }
+
+    .staff-name {
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 26px;
+      padding: 22px 0 34px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .footer-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent-blue);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #141c2b;
+      color: #fff;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 90;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .modal-timer {
+      font-size: 12.5px;
+      color: var(--accent-orange);
+      font-weight: 700;
+    }
+
+    .close-btn {
+      padding: 6px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card-soft);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .close-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .modal-title {
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .modal-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .salawat-bar {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      font-size: 15.5px;
+      font-weight: 900;
+      transition: color 0.8s ease, border-color 0.8s ease;
+    }
+
+    @media (min-width: 720px) {
+      .nav-links { display: flex; }
+      .ip-panel { grid-template-columns: 1fr 1fr; }
+      .cta-stack { grid-template-columns: 1fr 1fr; }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .regions-grid { grid-template-columns: repeat(2, 1fr); }
+      .calc-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand-group">
+        <div class="brand-logo">SC</div>
+        <div class="rainbow-title">StickCraft SMP</div>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#accounts">الحسابات</a>
+        <a href="#farms">الفارمات</a>
+        <a href="#base">البيس</a>
+        <a href="#mods">المودات</a>
+        <a href="#gallery">الصور</a>
+        <a href="#tools">الأدوات</a>
+      </nav>
+
+      <div class="header-actions">
+        <a id="headerDiscordBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-discord-sm">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+          </svg>
+          <span>ديسكورد</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="quick-bar">
+        <a href="#accounts" class="quick-chip">تسجيل ودخول السيرفر</a>
+        <a href="#farms" class="quick-chip">طريقة عمل الفارمات</a>
+        <a href="#base" class="quick-chip">بيس تحت الأرض</a>
+        <a href="#mods" class="quick-chip">تركيب وتشغيل المودات</a>
+        <a href="#gallery" class="quick-chip">تبديل وإدارة الصور</a>
+        <a href="#quran" class="quick-chip">القرآن الكريم</a>
+        <a href="#tools" class="quick-chip">الحاسبات والأدوات</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-box">
+          <div class="status-strip">
+            <span class="pill pill-green">
+              <span class="dot"></span>
+              <span id="activeRegionPill">أنت الآن متصل عبر: جاري التحديد...</span>
+            </span>
+            <span class="pill">الحد الأقصى للخادم: 50%</span>
+          </div>
+
+          <h1>مرجعك الأساسي لكل شيء في <span>StickCraft SMP</span></h1>
+          <p>
+            كل ما يحتاجه لاعب ماين كرافت في مكان واحد فخم وسريع: طريقة إنشاء الحساب والدخول، بناء الفارمات، تصميم بيس احترافي تحت الأرض، تركيب المودات، حاسبات اللعب، وتلاوة قرآنية هادئة.
+          </p>
+
+          <div class="ip-panel">
+            <div class="ip-field">
+              <span class="ip-label">عنوان السيرفر (IP)</span>
+              <span class="ip-value" id="ipDisplay">تحت الإنشاء</span>
+            </div>
+            <div class="ip-field">
+              <span class="ip-label">البورت (Port)</span>
+              <span class="ip-value" id="portDisplay">تحت الإنشاء</span>
+            </div>
+          </div>
+
+          <div class="cta-stack">
+            <a id="mainDiscordBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-discord">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+              </svg>
+              <span>دخول سيرفر الديسكورد</span>
+            </a>
+
+            <a id="discordGuideBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-green">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+              <span>شرح تحميل واستخدام الديسكورد بالعربي</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="ad-slot">
+        <!-- الصق كود الإعلان العلوي هنا -->
+        مساحة إعلان علوي جاهزة (Banner Ad Slot 1)
+      </div>
+    </div>
+
+    <!-- الحسابات: Register & Login -->
+    <section id="accounts">
+      <div class="container">
+        <div class="section-head">
+          <h2>إنشاء حساب وتسجيل الدخول في السيرفر</h2>
+          <p>دليل سريع ومباشر لكيفية تسجيل حساب جديد (Register) والدخول بحسابك (Login) بأمان.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">
+              <span>1. تسجيل حساب جديد (Register)</span>
+              <span class="mod-tag">مرة واحدة</span>
+            </div>
+            <p class="card-desc">عند دخولك السيرفر لأول مرة واخترت كلمة مرور قوية، احفظها فوراً ولا تشاركها مع أحد.</p>
+            <ol class="step-list">
+              <li>ادخل السيرفر باستخدام اسم لاعب ثابت وواضح.</li>
+              <li><span>اكتب أمر التسجيل المعتمد في السيرفر:</span> <span class="code-chip">/register كلمة_المرور كلمة_المرور</span></li>
+              <li><span>احفظ كلمة السر في مكان آمن واربط حسابك في الديسكورد إن أمكن.</span></li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>2. تسجيل الدخول وحماية الحساب (Login)</span>
+              <span class="mod-tag">أمان</span>
+            </div>
+            <p class="card-desc">في كل مرة تدخل فيها إلى السيرفر، سجّل دخولك قبل التحرك أو فتح الصناديق.</p>
+            <ol class="step-list">
+              <li><span>اكتب أمر الدخول داخل الشات:</span> <span class="code-chip">/login كلمة_المرور</span></li>
+              <li><span>لا تستخدم كلمة مرور حسابك الأساسي في مايكروسوفت أو الإيميل.</span></li>
+              <li><span>لو نسيت كلمة السر، افتح تذكرة (Ticket) في الديسكورد مع إثبات ملكية الاسم.</span></li>
+            </ol>
+
+            <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" id="genPassBtn" class="btn btn-outline btn-sm" style="width:auto;">توليد كلمة مرور مقترحة</button>
+              <span id="generatedPassText" class="code-chip">SC#94xL_2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الفارمات -->
+    <section id="farms">
+      <div class="container">
+        <div class="section-head">
+          <h2>دليل الفارمات (Farms) في السيرفر</h2>
+          <p>كيف تبني فارمات منتجة ومرتبة تحترم أداء السيرفر وتمنع اللاج.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-title">فارم الحديد (Iron Farm)</div>
+            <p class="card-desc">مصدر أساسي للحديد والهوبر والدروع والآليات.</p>
+            <ol class="step-list">
+              <li><span>جهّز منصة التوليد و3 قرويين مع أسرّة وطاولات عمل.</span></li>
+              <li><span>اجعل المنطقة معزولة عن أي قرية أو قرويين آخرين لمسافة كافية.</span></li>
+              <li><span>اجمع الغنائم عبر هوبر وصناديق مزدوجة أسفل منطقة التجميع.</span></li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <div class="card-title">فارم القصب والمحاصيل</div>
+            <p class="card-desc">مفيد جداً لصناعة الأوراق، الصواريخ، والتجارة مع القرويين.</p>
+            <ol class="step-list">
+              <li><span>اجعل المياه مغطاة بالكامل لتفادي سقوط القصب أو جفاف التربة.</span></li>
+              <li><span>استخدم نظام حصاد أوتوماتيكي أو شبه أوتوماتيكي حسب قوانين السيرفر.</span></li>
+              <li><span>أضف نظام إيقاف مؤقت لتقليل حركة البلوكات عند عدم الحاجة.</span></li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <div class="card-title">فارم الخبرة (XP Farm)</div>
+            <p class="card-desc">لرفع اللفل بسرعة وتطوير الأدوات والدروع.</p>
+            <ol class="step-list">
+              <li><span>اختر تصميم مناسب للإصدار (أفران، سباونر، أو غرف توليد مضبوطة).</span></li>
+              <li><span>احرص على وجود مكان آمن للاعب بعيداً عن الضرر المفاجئ.</span></li>
+              <li><span>أضف مكاناً للتخزين السريع لتجنب امتلاء المنطقة بالعناصر.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- بيس تحت الأرض -->
+    <section id="base">
+      <div class="container">
+        <div class="section-head">
+          <h2>بناء بيس تحت الأرض باحترافية (Underground Base)</h2>
+          <p>خطوات عملية لتصميم قاعدة قوية، مرتبة، وصعبة الاختراق تحت الأرض.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">التقسيم والهندسة الداخلية</div>
+            <p class="card-desc">البيس الناجح ليس مجرد حفر عشوائي؛ قسّمه إلى غرف مترابطة بممرات واضحة.</p>
+            <ol class="step-list">
+              <li><span>احفر القاعدة على عمق مناسب ووسّع الغرف تدريجياً لتفادي الكهوف المفتوحة.</span></li>
+              <li><span>افصل غرفة التخزين (Storage Room) عن غرفة التطوير (Enchanting) وغرفة الأفران.</span></li>
+              <li><span>وزّع الإضاءة (Lanterns / Glowstone / Froglights) لمنع توليد الوحوش بالداخل.</span></li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <div class="card-title">الأمان والمخارج السرية</div>
+            <p class="card-desc">حماية مواردك ووقتك داخل سيرفر SMP.</p>
+            <ol class="step-list">
+              <li><span>لا تضع المدخل الرئيسي في مكان مكشوف أو قريب من المسارات المزدحمة.</span></li>
+              <li><span>جهّز مخرج طوارئ أو طريقاً للعودة السريعة نحو بوابة النذر.</span></li>
+              <li><span>استخدم جدران وأرضيات مقاومة للانفجارات في الغرف الحساسة.</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- تركيب وتشغيل المودات -->
+    <section id="mods">
+      <div class="container">
+        <div class="section-head">
+          <h2>تركيب وتشغيل المودات والإضافات</h2>
+          <p>تصفّح الإضافات واتبع الخطوات الصحيحة لتشغيلها بدون مشاكل.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-title">طريقة التركيب والتشغيل خطوة بخطوة</div>
+          <ol class="step-list">
+            <li><span>حمّل ملف الإضافة (<span class="code-chip">.mcpack</span> أو <span class="code-chip">.mcaddon</span>) وافتحه مباشرة بواسطة ماين كرافت.</span></li>
+            <li><span>انتظر ظهور رسالة الاستيراد الناجح، ثم ادخل إعدادات العالم واذهب إلى <strong>Resource Packs</strong> و <strong>Behavior Packs</strong>.</span></li>
+            <li><span>فعّل الحزمة من هناك، وتأكد من تفعيل الخيارات التجريبية إذا كانت الإضافة تتطلبها.</span></li>
+          </ol>
+        </div>
+
+        <div id="filterStrip" class="filter-strip" role="tablist">
+          <button type="button" class="filter-chip active" data-cat="all">الكل</button>
+          <button type="button" class="filter-chip" data-cat="bedrock">مودات بيدروك</button>
+          <button type="button" class="filter-chip" data-cat="plugins">بلاجنز وإضافات</button>
+          <button type="button" class="filter-chip" data-cat="resource">ريسورس باكات</button>
+          <button type="button" class="filter-chip" data-cat="build">البناء السريع</button>
+        </div>
+
+        <div id="modsGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- معرض الصور القابل للتبديل -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <h2>معرض صور السيرفر (تبديل وإدارة الصور)</h2>
+          <p>يمكنك هنا تبديل أي صورة بصورة عشوائية جديدة، أو اختيار صورة من جهازك وتبديلها فوراً.</p>
+        </div>
+
+        <div class="gallery-toolbar">
+          <button type="button" id="randomizeAllPhotosBtn" class="btn btn-green btn-sm">تبديل كل الصور عشوائياً</button>
+          <button type="button" id="resetPhotosBtn" class="btn btn-outline btn-sm" style="width:auto;">استعادة الصور الافتراضية</button>
+        </div>
+
+        <div id="galleryGrid" class="grid-3"></div>
+        <input type="file" id="customPhotoFileInput" accept="image/*" style="display:none;" />
+      </div>
+    </section>
+
+    <!-- القرآن الكريم -->
+    <section id="quran">
+      <div class="container">
+        <div class="card">
+          <div class="card-title">
+            <span>القرآن الكريم — الشيخ محمد صديق المنشاوي</span>
+            <span class="mod-tag">تلاوة هادئة</span>
+          </div>
+          <p class="card-desc">استمع لتلاوة هادئة بصوت الشيخ محمد صديق المنشاوي بتحكم يدوي كامل في التشغيل والإيقاف ومستوى الصوت.</p>
+          <audio id="quranAudio" preload="none"></audio>
+          <div class="quran-controls">
+            <button type="button" id="quranPlayBtn" class="quran-btn">تشغيل التلاوة</button>
+            <button type="button" id="quranMuteBtn" class="quran-btn">كتم الصوت</button>
+            <label style="font-size:12.5px; color:var(--text-muted); display:flex; align-items:center; gap:6px;">
+              <span>الصوت</span>
+              <input id="quranVol" class="quran-volume" type="range" min="0" max="1" step="0.05" value="0.6" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="container">
+      <div class="ad-slot">
+        <!-- الصق كود الإعلان الأوسط هنا -->
+        مساحة إعلان وسط الصفحة جاهزة (Banner Ad Slot 2)
+      </div>
+    </div>
+
+    <!-- توزيع الضغط على الخوادم -->
+    <section id="regions">
+      <div class="container">
+        <div class="section-head">
+          <h2>توزيع الضغط على الخوادم</h2>
+          <p>أستراليا وخادم التحويل بعدد متصلين بسيط (1–3)، وأي خادم يصل إلى 50% أو أكثر يتم قفله والتحويل تلقائياً أو عشوائياً إذا امتلأ الكل.</p>
+        </div>
+        <div id="regionsGrid" class="regions-grid"></div>
+      </div>
+    </section>
+
+    <!-- الأدوات: حاسبة النذر + حاسبة الستاكات -->
+    <section id="tools">
+      <div class="container">
+        <div class="section-head">
+          <h2>أدوات ماين كرافت السريعة</h2>
+          <p>حوّل إحداثيات النذر واحسب عدد الستاكات والشولكر بوكس لأي كمية موارد.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">حاسبة إحداثيات النذر</div>
+            <div class="calc-grid">
+              <div class="calc-input-group">
+                <label for="calcMode">نوع التحويل</label>
+                <select id="calcMode" class="calc-input">
+                  <option value="toNether">العالم العادي ← النذر (÷ 8)</option>
+                  <option value="toOverworld">النذر ← العالم العادي (× 8)</option>
+                </select>
+              </div>
+              <div class="calc-input-group">
+                <label for="coordX">إحداثي X</label>
+                <input id="coordX" type="number" class="calc-input" value="800" />
+              </div>
+              <div class="calc-input-group">
+                <label for="coordZ">إحداثي Z</label>
+                <input id="coordZ" type="number" class="calc-input" value="-400" />
+              </div>
+              <div class="calc-input-group" style="display:flex; align-items:flex-end;">
+                <button type="button" id="copyCoordsBtn" class="btn btn-outline">نسخ النتيجة</button>
+              </div>
+            </div>
+            <div class="calc-result">
+              <span id="calcOutput">X: 100 | Z: -50</span>
+              <span style="color:var(--accent-blue); font-size:12.5px;">حساب فوري</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">حاسبة الستاكات والشولكر</div>
+            <div class="calc-grid">
+              <div class="calc-input-group">
+                <label for="itemCount">عدد العناصر / البلوكات</label>
+                <input id="itemCount" type="number" class="calc-input" value="3456" min="0" />
+              </div>
+              <div class="calc-input-group">
+                <label for="stackSize">حجم الستاك</label>
+                <select id="stackSize" class="calc-input">
+                  <option value="64">ستاك 64 (معظم البلوكات والموارد)</option>
+                  <option value="16">ستاك 16 (اللؤلؤ واللافتات والبيض)</option>
+                </select>
+              </div>
+            </div>
+            <div class="calc-result">
+              <span id="stackCalcOutput">2 شولكر | 54 ستاك | 0 باقي</span>
+              <span style="color:var(--accent-orange); font-size:12.5px;">27 ستاك = 1 شولكر</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- الأسئلة الشائعة -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>الأسئلة الشائعة</h2>
+          <p>إجابات سريعة على أكثر الأسئلة تكراراً حول السيرفر والموقع.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>متى يتوفر الـ IP والبورت؟</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">السيرفر حالياً تحت الإنشاء، وسيتم نشر الـ IP والبورت مباشرة هنا وداخل سيرفر الديسكورد فور الافتتاح.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>هل يجمع الموقع بياناتي الشخصية؟</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">لا، الموقع لا يخزن أي بيانات شخصية للزوار داخل المتصفح ويحافظ على خصوصيتك بالكامل.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>كيف أبدّل الصور في معرض الصور؟</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">من قسم معرض الصور تقدر تضغط على «تبديل عشوائي» لأي بطاقة، أو «صورة من عندي» لاختيار صورة من جهازك فوراً.</div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question">
+              <span>كيف أتواصل مع الإدارة؟</span>
+              <span>+</span>
+            </button>
+            <div class="faq-answer">عبر سيرفر الديسكورد الرسمي أو عبر نافذة «اتصل بنا» في أسفل الصفحة.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- فريق الإدارة -->
+    <section id="staff">
+      <div class="container">
+        <div class="section-head">
+          <h2>فريق الإدارة</h2>
+          <p>القائمون على تطوير وإدارة StickCraft SMP.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="staff-role">المؤسس (Owner)</div>
+            <div class="staff-name">آحمد-Ahmad</div>
+            <p class="card-desc">ahmed35215 • مبرمج محترف</p>
+          </div>
+
+          <div class="card">
+            <div class="staff-role">صاحب المودات</div>
+            <div class="staff-name">النمر</div>
+            <p class="card-desc">مبرمج النمر • إعداد وتطوير المودات والإضافات</p>
+          </div>
+
+          <div class="card">
+            <div class="staff-role">المدير (Admin)</div>
+            <div class="staff-name">قريباً</div>
+            <p class="card-desc">سيتم الإعلان عن الإدارة والإشراف داخل سيرفر الديسكورد.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="ad-slot">
+        <!-- الصق كود الإعلان السفلي قبل الفوتر هنا -->
+        مساحة إعلان سفلية جاهزة (Banner Ad Slot 3)
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-legal="privacy">سياسة الخصوصية</button>
+        <button type="button" class="footer-link-btn" data-legal="terms">شروط الاستخدام</button>
+        <button type="button" class="footer-link-btn" data-legal="contact">اتصل بنا</button>
+      </div>
+      <div>جميع الحقوق محفوظة © StickCraft SMP</div>
+    </div>
+  </footer>
+
+  <!-- الإعلان المنبثق التلقائي -->
+  <div id="promoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span class="modal-timer" id="promoTimerText">إغلاق تلقائي خلال 10 ث</span>
+        <button id="closePromoBtn" class="close-btn" type="button" disabled>إغلاق (5)</button>
+      </div>
+
+      <h3 id="promoTitle" class="modal-title">سيرفر الديسكورد بتاعنا اهو</h3>
+      <p class="modal-text">
+        لازم تخش عشان تعرف كل حاجة عن السيرفر، المواعيد، التحديثات، والقوانين أول بأول.
+      </p>
+
+      <div class="modal-actions">
+        <a id="modalDiscordBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-discord">
+          دخول قناة الديسكورد الآن
+        </a>
+        <a id="modalGuideBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          شرح تحميل واستخدام الديسكورد بالعربي
+        </a>
+      </div>
+
+      <div id="salawatBar" class="salawat-bar">صلِّ على النبي ﷺ</div>
+    </div>
+  </div>
+
+  <!-- نافذة الصفحات القانونية -->
+  <div id="legalModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="legalTitle" class="modal-title" style="margin:0;">سياسة الخصوصية</h3>
+        <button id="closeLegalBtn" class="close-btn" type="button">إغلاق</button>
+      </div>
+      <p id="legalBody" class="modal-text" style="margin-bottom:0;"></p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    const SERVER_CONFIG = {
+      ip: "تحت الإنشاء",
+      port: "تحت الإنشاء",
+      discordUrl: "https://discord.gg/EJYAtATkf",
+      discordGuideUrl: "https://www.youtube.com/results?search_query=%D8%B4%D8%B1%D8%AD+%D8%AA%D8%AD%D9%85%D9%8A%D9%84+%D9%88%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85+%D8%AF%D9%8A%D8%B3%D9%83%D9%88%D8%B1%D8%AF+%D9%84%D9%84%D9%85%D9%88%D8%A8%D8%A7%D9%8A%D9%84"
+    };
+
+    const QURAN_CONFIG = {
+      audioUrl: "https://server10.mp3quran.net/minsh/001.mp3"
+    };
+
+    const MODS_CONFIG = [
+      {
+        title: "مود التوتم التلقائي (بيدروك)",
+        category: "bedrock",
+        tag: "مودات بيدروك",
+        desc: "تفعيل التوتم تلقائياً لحماية اللاعب في أوقات الخطر.",
+        url: "#mods"
+      },
+      {
+        title: "إضافة البناء السريع (بيدروك)",
+        category: "build",
+        tag: "البناء السريع",
+        desc: "تسهيل وتسريع عمليات البناء داخل السيرفر.",
+        url: "#mods"
+      },
+      {
+        title: "قائمة الأعضاء بنظام Tab (HUD)",
+        category: "resource",
+        tag: "ريسورس باكات",
+        desc: "إظهار قائمة الأعضاء بشكل منظم شبيه بنظام الجافا لأصحاب السيرفر.",
+        url: "#mods"
+      },
+      {
+        title: "حزمة بلاجنز وإضافات السيرفر",
+        category: "plugins",
+        tag: "بلاجنز وإضافات",
+        desc: "إضافات وإعدادات تنظيمية للسيرفر بإشراف النمر.",
+        url: "#mods"
+      }
+    ];
+
+    function makeSvgArtwork(title, subtitle, c1, c2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="#0d1320"/>
+        <rect x="28" y="28" width="744" height="444" rx="26" fill="url(#g)" fill-opacity="0.22" stroke="${c1}" stroke-opacity="0.55" stroke-width="3"/>
+        <circle cx="670" cy="115" r="72" fill="${c1}" fill-opacity="0.22"/>
+        <circle cx="135" cy="395" r="95" fill="${c2}" fill-opacity="0.18"/>
+        <text x="400" y="220" text-anchor="middle" fill="#ffffff" font-size="40" font-weight="bold" font-family="Arial, sans-serif">${title}</text>
+        <text x="400" y="275" text-anchor="middle" fill="#cbd5e1" font-size="24" font-family="Arial, sans-serif">${subtitle}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const RANDOM_POOL = [
+      { label: "مغامرة البقاء", src: makeSvgArtwork("StickCraft SMP", "Survival & Exploration", "#38bdf8", "#2563eb") },
+      { label: "بيس تحت الأرض", src: makeSvgArtwork("Underground Base", "Secure Vault & Storage", "#fb923c", "#ea580c") },
+      { label: "فارم متكامل", src: makeSvgArtwork("Automated Farms", "Iron • Crops • XP", "#22c55e", "#15803d") },
+      { label: "مودات وإضافات", src: makeSvgArtwork("Mods & Addons", "Bedrock • Plugins • HUD", "#a78bfa", "#6d28d9") },
+      { label: "سكينة وقرآن", src: makeSvgArtwork("Al-Minshawi Quran", "Peace & Calmness", "#facc15", "#0d9488") },
+      { label: "مجتمع الديسكورد", src: makeSvgArtwork("Discord Community", "Events • Rules • Support", "#f472b6", "#db2777") }
+    ];
+
+    const DEFAULT_GALLERY = [
+      { id: 0, title: "بطاقة السيرفر الرئيسية", note: "صورة افتتاحية لـ StickCraft SMP", src: RANDOM_POOL[0].src },
+      { id: 1, title: "بيس وفارمات السيرفر", note: "صورة عشوائية قابلة للتبديل", src: RANDOM_POOL[1].src },
+      { id: 2, title: "بطاقة مخصصة (من عندك)", note: "يمكن تبديلها بصورتك أو بعشوائي", src: RANDOM_POOL[2].src }
+    ];
+
+    let galleryItems = DEFAULT_GALLERY.map((item) => ({ ...item }));
+    let pendingUploadIndex = null;
+
+    const LEGAL_CONTENT = {
+      privacy: {
+        title: "سياسة الخصوصية",
+        body: "موقع StickCraft SMP لا يجمع ولا يخزن أي بيانات شخصية للزوار في ملفات تعريف الارتباط أو التخزين المحلي. قد تعرض منصات الإعلانات الخارجية التي يتم ربطها لاحقاً إعلانات وفق سياساتها الخاصة."
+      },
+      terms: {
+        title: "شروط الاستخدام",
+        body: "استخدامك للموقع والأدوات والمودات المتاحة فيه يعني التزامك بالاستخدام العادل والالتزام بقوانين السيرفر داخل الديسكورد."
+      },
+      contact: {
+        title: "اتصل بنا",
+        body: "للتواصل مع إدارة StickCraft SMP (آحمد-Ahmad | ahmed35215) أو الإبلاغ عن أي مشكلة، يرجى الدخول إلى سيرفر الديسكورد الرسمي."
+      }
+    };
+
+    const regions = [
+      { id: "australia", name: "أستراليا", flag: "🇦🇺", users: 2, load: 20 },
+      { id: "relay", name: "خادم التحويل", flag: "⚡", users: 1, load: 10 }
+    ];
+
+    let currentRegionId = "australia";
+    let currentCategory = "all";
+    let modalTickInterval = null;
+    let modalAutoCloseTimeout = null;
+
+    const regionsGrid = document.getElementById("regionsGrid");
+    const modsGrid = document.getElementById("modsGrid");
+    const galleryGrid = document.getElementById("galleryGrid");
+    const activeRegionPill = document.getElementById("activeRegionPill");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2800);
+    }
+
+    function applyLinksAndInfo() {
+      document.getElementById("ipDisplay").textContent = SERVER_CONFIG.ip;
+      document.getElementById("portDisplay").textContent = SERVER_CONFIG.port;
+      ["headerDiscordBtn", "mainDiscordBtn", "modalDiscordBtn"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = SERVER_CONFIG.discordUrl;
+      });
+      ["discordGuideBtn", "modalGuideBtn"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = SERVER_CONFIG.discordGuideUrl;
+      });
+    }
+
+    const genPassBtn = document.getElementById("genPassBtn");
+    const generatedPassText = document.getElementById("generatedPassText");
+    genPassBtn.addEventListener("click", () => {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#_";
+      let pass = "SC_";
+      for (let i = 0; i < 9; i++) {
+        pass += chars[Math.floor(Math.random() * chars.length)];
+      }
+      generatedPassText.textContent = pass;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(pass).catch(() => {});
+      }
+      showToast("تم توليد كلمة مرور مقترحة");
+    });
+
+    function renderGallery() {
+      galleryGrid.innerHTML = "";
+      galleryItems.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "gallery-card";
+        card.innerHTML = `
+          <div class="gallery-img-wrap">
+            <img src="${item.src}" alt="${item.title}" />
+          </div>
+          <div class="gallery-body">
+            <div class="card-title" style="margin:0;"><span>${item.title}</span></div>
+            <p class="card-desc">${item.note}</p>
+            <div class="gallery-controls">
+              <button type="button" class="btn btn-outline btn-sm random-photo-btn">تبديل عشوائي</button>
+              <button type="button" class="btn btn-green btn-sm custom-photo-btn">صورة من عندي</button>
+            </div>
+          </div>
+        `;
+        card.querySelector(".random-photo-btn").addEventListener("click", () => {
+          const picked = RANDOM_POOL[Math.floor(Math.random() * RANDOM_POOL.length)];
+          galleryItems[idx].src = picked.src;
+          galleryItems[idx].note = `تم التبديل عشوائياً: ${picked.label}`;
+          renderGallery();
+          showToast(`تم تبديل الصورة إلى (${picked.label})`);
+        });
+        card.querySelector(".custom-photo-btn").addEventListener("click", () => {
+          pendingUploadIndex = idx;
+          document.getElementById("customPhotoFileInput").click();
+        });
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    document.getElementById("customPhotoFileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || pendingUploadIndex === null) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        galleryItems[pendingUploadIndex].src = ev.target.result;
+        galleryItems[pendingUploadIndex].note = `صورة مخصصة: ${file.name}`;
+        renderGallery();
+        showToast("تم وضع الصورة المختارة من جهازك");
+        pendingUploadIndex = null;
+        e.target.value = "";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("randomizeAllPhotosBtn").addEventListener("click", () => {
+      galleryItems.forEach((item) => {
+        const picked = RANDOM_POOL[Math.floor(Math.random() * RANDOM_POOL.length)];
+        item.src = picked.src;
+        item.note = `صورة عشوائية: ${picked.label}`;
+      });
+      renderGallery();
+      showToast("تم تبديل جميع الصور بعشوائية");
+    });
+
+    document.getElementById("resetPhotosBtn").addEventListener("click", () => {
+      galleryItems = DEFAULT_GALLERY.map((item) => ({ ...item }));
+      renderGallery();
+      showToast("تمت استعادة الصور الافتراضية");
+    });
+
+    function syncLoadFromUsers(region) {
+      region.users = Math.max(0, Math.min(5, region.users));
+      region.load = region.users * 10;
+    }
+
+    function getAvailableRegions() {
+      return regions.filter((r) => r.load < 50);
+    }
+
+    function pickBestOrRandomRegion() {
+      const available = getAvailableRegions();
+      if (available.length > 0) {
+        available.sort((a, b) => a.load - b.load);
+        return available[0];
+      }
+      return regions[Math.floor(Math.random() * regions.length)];
+    }
+
+    function selectRegion(regionId, isAutoSwitch = false) {
+      const target = regions.find((r) => r.id === regionId);
+      if (!target) return;
+      if (!isAutoSwitch && target.load >= 50) {
+        const allFull = getAvailableRegions().length === 0;
+        const fallback = pickBestOrRandomRegion();
+        currentRegionId = fallback.id;
+        renderRegions();
+        showToast(allFull
+          ? `الكل وصل 50%، تم اختيار ${fallback.flag} ${fallback.name} عشوائياً`
+          : `${target.name} وصل 50% ومغلق، تم تحويلك إلى ${fallback.flag} ${fallback.name}`);
+        return;
+      }
+      currentRegionId = target.id;
+      renderRegions();
+      if (!isAutoSwitch) showToast(`تم الاتصال عبر ${target.flag} ${target.name}`);
+    }
+
+    function renderRegions() {
+      const activeRegion = regions.find((r) => r.id === currentRegionId) || regions[0];
+      activeRegionPill.textContent = `أنت الآن متصل عبر: ${activeRegion.flag} ${activeRegion.name}`;
+      regionsGrid.innerHTML = "";
+      regions.forEach((region) => {
+        const isFull = region.load >= 50;
+        const isCurrent = region.id === currentRegionId;
+        const card = document.createElement("div");
+        card.className = `region-card ${isCurrent ? "active-region" : ""} ${isFull ? "locked-region" : ""}`;
+        const badgeClass = isFull ? "badge-full" : isCurrent ? "badge-active" : "badge-ok";
+        const badgeText = isFull ? "ممتلئ (≥50%)" : isCurrent ? "متصل حالياً" : "متاح";
+        card.innerHTML = `
+          <div class="region-top">
+            <span class="region-name">${region.flag} ${region.name}</span>
+            <span class="badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill ${isFull ? "full" : ""}" style="width: ${Math.min(region.load, 100)}%"></div>
+          </div>
+          <div class="region-meta">
+            <span>الضغط: ${region.load}%</span>
+            <span>المتصلون: ${region.users}</span>
+          </div>
+          <button type="button" class="region-btn" ${isFull && !isCurrent ? "disabled" : ""}>
+            ${isCurrent ? "الخادم النشط" : isFull ? "مغلق (وصل 50%)" : "الاتصال بهذا الخادم"}
+          </button>
+        `;
+        card.querySelector("button").addEventListener("click", () => selectRegion(region.id, false));
+        regionsGrid.appendChild(card);
+      });
+    }
+
+    function rotateUsersBetweenRegions() {
+      const donor = regions.find((r) => r.users >= 2) || regions[0];
+      const receivers = regions.filter((r) => r.id !== donor.id && r.users < 3);
+      if (donor && donor.users >= 2 && receivers.length > 0) {
+        const receiver = receivers[Math.floor(Math.random() * receivers.length)];
+        donor.users -= 1;
+        receiver.users += 1;
+        syncLoadFromUsers(donor);
+        syncLoadFromUsers(receiver);
+      }
+      renderRegions();
+    }
+
+    function renderMods() {
+      const filtered = currentCategory === "all"
+        ? MODS_CONFIG
+        : MODS_CONFIG.filter((m) => m.category === currentCategory);
+      modsGrid.innerHTML = "";
+      filtered.forEach((mod) => {
+        const item = document.createElement("div");
+        item.className = "card";
+        item.innerHTML = `
+          <div class="card-title">
+            <span>${mod.title}</span>
+            <span class="mod-tag">${mod.tag}</span>
+          </div>
+          <p class="card-desc">${mod.desc}</p>
+          <a href="${mod.url}" class="download-btn" onclick="handleModClick(event, '${mod.title}', '${mod.url}')">
+            <span>تحميل الملف</span>
+          </a>
+        `;
+        modsGrid.appendChild(item);
+      });
+    }
+
+    window.handleModClick = function (e, title, url) {
+      if (!url || url === "#mods") {
+        e.preventDefault();
+        showToast(`ضع رابط التحميل المباشر لـ "${title}" داخل MODS_CONFIG`);
+      }
+    };
+
+    document.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentCategory = chip.dataset.cat;
+        renderMods();
+      });
+    });
+
+    const quranAudio = document.getElementById("quranAudio");
+    const quranPlayBtn = document.getElementById("quranPlayBtn");
+    const quranMuteBtn = document.getElementById("quranMuteBtn");
+    const quranVol = document.getElementById("quranVol");
+    quranAudio.src = QURAN_CONFIG.audioUrl;
+    quranAudio.volume = parseFloat(quranVol.value);
+
+    quranPlayBtn.addEventListener("click", () => {
+      if (quranAudio.paused) {
+        quranAudio.play().then(() => {
+          quranPlayBtn.textContent = "إيقاف مؤقت";
+        }).catch(() => {
+          showToast("تعذّر التشغيل، تأكد من الاتصال أو رابط التلاوة");
+        });
+      } else {
+        quranAudio.pause();
+        quranPlayBtn.textContent = "تشغيل التلاوة";
+      }
+    });
+
+    quranMuteBtn.addEventListener("click", () => {
+      quranAudio.muted = !quranAudio.muted;
+      quranMuteBtn.textContent = quranAudio.muted ? "إلغاء الكتم" : "كتم الصوت";
+    });
+
+    quranVol.addEventListener("input", () => {
+      quranAudio.volume = parseFloat(quranVol.value);
+    });
+
+    const calcMode = document.getElementById("calcMode");
+    const coordX = document.getElementById("coordX");
+    const coordZ = document.getElementById("coordZ");
+    const calcOutput = document.getElementById("calcOutput");
+    const copyCoordsBtn = document.getElementById("copyCoordsBtn");
+
+    function updateCoords() {
+      const x = parseFloat(coordX.value) || 0;
+      const z = parseFloat(coordZ.value) || 0;
+      const resX = calcMode.value === "toNether" ? Math.round(x / 8) : Math.round(x * 8);
+      const resZ = calcMode.value === "toNether" ? Math.round(z / 8) : Math.round(z * 8);
+      calcOutput.textContent = `X: ${resX} | Z: ${resZ}`;
+    }
+
+    calcMode.addEventListener("change", updateCoords);
+    coordX.addEventListener("input", updateCoords);
+    coordZ.addEventListener("input", updateCoords);
+    copyCoordsBtn.addEventListener("click", () => {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(calcOutput.textContent).then(() => showToast("تم نسخ الإحداثيات"));
+      }
+    });
+
+    const itemCountInput = document.getElementById("itemCount");
+    const stackSizeSelect = document.getElementById("stackSize");
+    const stackCalcOutput = document.getElementById("stackCalcOutput");
+
+    function updateStacks() {
+      const total = Math.max(0, Math.floor(parseFloat(itemCountInput.value) || 0));
+      const perStack = parseInt(stackSizeSelect.value, 10) || 64;
+      const totalStacks = Math.floor(total / perStack);
+      const remainder = total % perStack;
+      const shulkers = Math.floor(totalStacks / 27);
+      const remStacks = totalStacks % 27;
+      stackCalcOutput.textContent = `${shulkers} شولكر | ${remStacks} ستاك | ${remainder} باقي`;
+    }
+
+    itemCountInput.addEventListener("input", updateStacks);
+    stackSizeSelect.addEventListener("change", updateStacks);
+
+    document.querySelectorAll(".faq-question").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const parent = btn.parentElement;
+        const isOpen = parent.classList.toggle("open");
+        btn.querySelector("span:last-child").textContent = isOpen ? "−" : "+";
+      });
+    });
+
+    const legalModal = document.getElementById("legalModal");
+    const legalTitle = document.getElementById("legalTitle");
+    const legalBody = document.getElementById("legalBody");
+    document.querySelectorAll(".footer-link-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const info = LEGAL_CONTENT[btn.dataset.legal];
+        if (!info) return;
+        legalTitle.textContent = info.title;
+        legalBody.textContent = info.body;
+        legalModal.classList.add("open");
+      });
+    });
+    document.getElementById("closeLegalBtn").addEventListener("click", () => {
+      legalModal.classList.remove("open");
+    });
+
+    const salawatBar = document.getElementById("salawatBar");
+    const calmColors = ["#38bdf8", "#4ade80", "#fb923c", "#c084fc", "#facc15", "#2dd4bf", "#f472b6"];
+    function updateSalawatColor() {
+      const c = calmColors[Math.floor(Math.random() * calmColors.length)];
+      salawatBar.style.color = c;
+      salawatBar.style.borderColor = c;
+    }
+
+    const promoModal = document.getElementById("promoModal");
+    const closePromoBtn = document.getElementById("closePromoBtn");
+    const promoTimerText = document.getElementById("promoTimerText");
+
+    function closePromoModal() {
+      promoModal.classList.remove("open");
+      clearInterval(modalTickInterval);
+      clearTimeout(modalAutoCloseTimeout);
+    }
+
+    function openPromoModal() {
+      if (promoModal.classList.contains("open")) return;
+      let secondsElapsed = 0;
+      closePromoBtn.disabled = true;
+      closePromoBtn.textContent = "إغلاق (5)";
+      promoTimerText.textContent = "إغلاق تلقائي خلال 10 ث";
+      updateSalawatColor();
+      promoModal.classList.add("open");
+
+      modalTickInterval = setInterval(() => {
+        secondsElapsed += 1;
+        const remainingCloseWait = Math.max(0, 5 - secondsElapsed);
+        const remainingAutoClose = Math.max(0, 10 - secondsElapsed);
+        promoTimerText.textContent = `إغلاق تلقائي خلال ${remainingAutoClose} ث`;
+        updateSalawatColor();
+
+        if (secondsElapsed >= 5) {
+          closePromoBtn.disabled = false;
+          closePromoBtn.textContent = "إغلاق";
+        } else {
+          closePromoBtn.textContent = `إغلاق (${remainingCloseWait})`;
+        }
+
+        if (secondsElapsed >= 10) closePromoModal();
+      }, 1000);
+
+      modalAutoCloseTimeout = setTimeout(closePromoModal, 10000);
+    }
+
+    closePromoBtn.addEventListener("click", () => {
+      if (!closePromoBtn.disabled) closePromoModal();
+    });
+
+    applyLinksAndInfo();
+    regions.forEach(syncLoadFromUsers);
+    renderRegions();
+    renderMods();
+    renderGallery();
+    updateCoords();
+    updateStacks();
+
+    setInterval(rotateUsersBetweenRegions, 6000);
+    setInterval(openPromoModal, 30000);
+  </script>
+</body>
+</html>
